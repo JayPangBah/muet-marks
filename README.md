@@ -53,6 +53,8 @@ The demo account's email is `demo+<your-name-with-dashes>@muetmarks.local`, for 
 
 ## 2. Put it online
 
+**Live setup (December 2026):** this repository is linked to the Netlify project **muetmarks** (team janius-pangawat). Every push to `main` rebuilds and publishes the site. `netlify.toml` holds the build settings; the keys are set in Netlify under *Project configuration > Environment variables*. Planned address: **muetmarks.mrjaypang.com** (Google redirect URI `https://muetmarks.mrjaypang.com/api/auth/callback/google`). `vercel.json` is only used if the app is ever moved to Vercel.
+
 You will create these accounts yourself, and keep the keys private. Never put a key in a chat, an email or the code.
 
 | What | Where | Cost to start |
