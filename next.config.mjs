@@ -2,6 +2,8 @@
 const nextConfig = {
   serverExternalPackages: ["@electric-sql/pglite"],
   poweredByHeader: false,
+  // The database migrations are read at run time, so ship them with the server code.
+  outputFileTracingIncludes: { "/**": ["./drizzle/**/*"] },
   async headers() {
     return [{
       source: "/(.*)",

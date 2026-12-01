@@ -14,7 +14,14 @@ async function create(): Promise<DB> {
     const { drizzle } = await import("drizzle-orm/node-postgres");
     const { Pool } = await import("pg");
     const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 5, ssl: process.env.DATABASE_SSL === "0" ? undefined : { rejectUnauthorized: false } });
-    return drizzle(pool, { schema });
+    const db = drizzle(pool, { schema });
+    // Create or update the tables on first use, so a new database needs no manual step.
+    // Already-applied migrations are skipped (tracked in drizzle.__drizzle_migrations).
+    if (process.env.DB_AUTO_MIGRATE !== "0") {
+      const { migrate } = await import("drizzle-orm/node-postgres/migrator");
+      await migrate(db, { migrationsFolder });
+    }
+    return db;
   }
   if (process.env.NODE_ENV === "production" && !process.env.PGLITE_DIR) throw new Error("The database is not set up yet: add DATABASE_URL in your host's environment variables.");
   const { PGlite } = await import("@electric-sql/pglite");
