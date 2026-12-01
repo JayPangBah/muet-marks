@@ -1,0 +1,9 @@
+# Netlify build settings. Secrets (DATABASE_URL, AUTH_SECRET, Google and Anthropic keys)
+# are set in the Netlify dashboard, never in this file.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
