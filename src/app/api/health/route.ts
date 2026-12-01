@@ -11,7 +11,10 @@ export async function GET() {
     const db = await getDb();
     await db.execute(sql`select 1`);
     return Response.json({ ok: true, db: "up", ms: Date.now() - t });
-  } catch {
-    return Response.json({ ok: false, db: "down" }, { status: 503 });
+  } catch (e: any) {
+    // Log the reason (never the connection string) so problems show in the host's function logs.
+    const reason = String(e?.code || e?.message || e).replace(/postgres(ql)?:\/\/[^\s"']+/gi, "[database url]").slice(0, 300);
+    console.error("health: database unreachable:", reason);
+    return Response.json({ ok: false, db: "down", reason: e?.code || (process.env.DATABASE_URL ? "connect_failed" : "no_database_url") }, { status: 503 });
   }
 }
